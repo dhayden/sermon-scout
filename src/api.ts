@@ -29,6 +29,11 @@ export interface IndexStatus {
   errors: string[];
 }
 
+export interface SermonPage {
+  pageNumber: number;
+  text: string;
+}
+
 export interface Citation {
   documentTitle: string;
   fileName: string;
@@ -41,6 +46,7 @@ export interface ChatResponse {
 }
 
 export const getSermonDocs = () => request<SermonDoc[]>('/sermon-docs');
+export const getSermonPages = (id: number) => request<SermonPage[]>(`/sermon-docs/${id}/pages`);
 export const getIndexStatus = () => request<IndexStatus>('/sermon-docs/index-status');
 export const indexAll = () => request<{ message: string; queued: number }>('/sermon-docs/index-all', { method: 'POST' });
 export const chatSearch = (question: string) =>
